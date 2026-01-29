@@ -1,0 +1,101 @@
+class Node{
+    int data;
+    Node next;
+    Node (int data){
+        this.data=data;
+        next=null;
+    }
+}
+class SignlyLinked{
+    Node head;
+public void CreateAtbegging(int data){
+    Node nn=new Node(data);
+    if(head==null){
+        head=nn;
+        return;
+    }
+    nn.next=head;
+    head=nn;}
+public void insertAtend(int data){
+    
+    Node nn=new Node(data);
+    Node temp=head;
+    while(temp.next!=null){
+        temp=temp.next;
+    }
+    temp.next=nn;
+}
+public void insertAtpos(int data,int pos){
+    Node nn=new Node(data);
+    Node temp=head;
+    for(int i=1;i<pos-1;i++){
+        temp=temp.next;
+        if(temp==null){
+            System.out.println("Invalid pos "+pos +" not possible to insert");
+            return;
+        }
+    }
+    nn.next=temp.next;
+    temp.next=nn;
+}
+public void display(){
+    Node temp=head;
+    while (temp != null) { 
+    System.out.print(temp.data + " -> ");
+        temp = temp.next;
+        }
+    
+}
+    public void  deleteAtbegging(){
+        if(head==null){
+            System.out.println("List is empty");
+        }
+        head=head.next;
+    }
+    public void deleteAtend(){
+        Node temp=head;
+        while(temp.next.next!=null){
+            temp=temp.next;
+            
+        }
+        temp.next=null;
+    }
+    public void deleteAtpos(int pos){
+        Node temp=head;
+    for(int i=1;i<pos-1;i++){
+        temp=temp.next;
+        if(temp==null){
+            System.out.println("Invalid pos "+pos +" not possible to insert");
+            return;
+        }
+        temp.next=temp.next.next;
+    }
+        
+    }
+}
+public class Main
+{
+	public static void main(String[] args) {
+		System.out.println("Hello World");
+		SignlyLinked n=new SignlyLinked();
+		n.CreateAtbegging(10);
+		n.CreateAtbegging(3);
+		n.insertAtend(20);
+		n.insertAtend(30);
+		n.CreateAtbegging(100);
+		n.CreateAtbegging(35);
+		n.insertAtend(46);
+		n.insertAtend(39);
+		n.insertAtpos(67,5);
+		n.insertAtpos(67,15);
+		n.display();
+		System.out.println();
+		n.deleteAtbegging();
+		n.deleteAtend();
+		n.display();
+		System.out.println();
+		n.deleteAtpos(2);
+		n.display();
+		
+	}
+}
